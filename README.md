@@ -43,6 +43,6 @@ Avec un Mac récent : `brew install xcodegen && xcodegen generate && open Coffre
 ## Dépannage
 
 - **« Secrets … manquants »** : étape 2.
-- **« No suitable application records were found »** : l'app n'existe pas encore dans App Store Connect, étape 4.
+- **Le contrôle « Clé API et app chez Apple » est rouge** : son message dit quoi corriger (secret, clé ou app à créer, étape 4).
 - **Face ID n'apparaît plus** : un visage a été ajouté ou modifié. Entrer le code, puis le réactiver dans les Réglages.
 - **L'ajout s'est arrêté** : l'app a été quittée pendant le chiffrement. Les fichiers déjà passés sont bien dans le coffre ; relancer pour les autres.

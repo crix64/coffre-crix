@@ -18,7 +18,24 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
+  controle:
+    # Rapide et sur Linux : évite un long build Mac si la clé ou l'app posent problème.
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+
+      - name: Clé API et app chez Apple
+        env:
+          ASC_KEY_ID: ${{ secrets.ASC_KEY_ID }}
+          ASC_ISSUER_ID: ${{ secrets.ASC_ISSUER_ID }}
+          ASC_KEY_P8_BASE64: ${{ secrets.ASC_KEY_P8_BASE64 }}
+        run: python3 ci/controle-apple.py
+
   testflight:
+    needs: controle
     runs-on: macos-15
     timeout-minutes: 40
     steps:

@@ -1,0 +1,13 @@
+# .gitignore — fichiers générés et secrets (ne jamais versionner)
+*.xcodeproj/
+*.xcworkspace/
+Coffre/Info.plist
+build/
+DerivedData/
+.DS_Store
+
+# Secrets de signature
+*.p8
+*.p12
+*.mobileprovision
+.env
